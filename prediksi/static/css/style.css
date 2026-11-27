@@ -1,0 +1,243 @@
+:root {
+    --bg: #f1e4e0;
+    --card: #fbf3f1;
+    --surface: #ffffff;
+    --text: #3a1417;
+    --muted: #6e4a4c;
+    --border: #dcc3bf;
+    --accent: #9e1b25;
+    --accent-hover: #82141d;
+
+    --ok-bg: #eaf4ec;      --ok-border: #9cc8a6;   --ok-text: #1e5a2e;
+    --warn-bg: #fff4dc;    --warn-border: #f0d9a0; --warn-text: #6e4300;
+    --bad-bg: #fbe3e1;     --bad-border: #e29a95;  --bad-text: #7d1219;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Lora", Georgia, "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 40px 16px;
+}
+
+.container {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Header */
+.header-card {
+    padding: 4px 2px;
+}
+
+.header-card h1 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin-bottom: 6px;
+}
+
+.header-card p {
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+/* Badge Label Dataset */
+.meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.badge {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.2px;
+}
+
+/* Hasil prediksi */
+.result-card {
+    padding: 20px 24px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.result-card.success { background: var(--ok-bg);   border-color: var(--ok-border);   color: var(--ok-text); }
+.result-card.warning { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+.result-card.danger  { background: var(--bad-bg);  border-color: var(--bad-border);  color: var(--bad-text); }
+
+.result-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.result-desc {
+    font-size: 0.95rem;
+}
+
+/* Form dan tab */
+#form-stres {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tabs {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+}
+
+.tab {
+    flex: 1 0 auto;
+    padding: 15px 12px;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.tab:hover {
+    color: var(--accent);
+}
+
+.tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.tab:focus-visible,
+.field input:focus,
+.field select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.tab-panel {
+    padding: 24px;
+}
+
+.tab-panel[hidden] {
+    display: none;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+}
+
+.grid .wide {
+    grid-column: 1 / -1;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field > span {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2px 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.field i {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.75rem;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+/* Tombol */
+.btn-submit {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background: var(--accent-hover);
+}
+
+/* HP dan layar kecil */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 16px;
+    }
+
+    .header-card h1 {
+        font-size: 1.4rem;
+    }
+
+    .tab {
+        padding: 15px 8px;
+        font-size: 0.82rem;
+    }
+
+    .tab-panel {
+        padding: 20px 16px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}

@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Klasifikasi Tingkat Stres Mahasiswa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header-card">
+            <h1>Sistem Cerdas Klasifikasi Tingkat Stres Mahasiswa</h1>
+            <p>Implementasi Machine Learning Random Forest Classifier berdasarkan 20 Parameter Indikator</p>
+
+            <div class="meta-badges">
+                <span class="badge">Sumber: Kaggle (Student Stress Monitoring)</span>
+                <span class="badge">Data: 1.100 Sampel (80% Latih : 20% Uji)</span>
+                <span class="badge">Lisensi: Open Data Commons / CC0</span>
+            </div>
+            
+        </div>
+
+        {% if hasil %}
+        <div class="result-card {{ alert_color }}">
+            <div class="result-title">Hasil Prediksi: {{ hasil }}</div>
+            <div class="result-desc"><strong>Rekomendasi:</strong> {{ saran }}</div>
+        </div>
+        {% endif %}
+
+        <form method="POST" id="form-stres" novalidate>
+            {% csrf_token %}
+
+            <div class="form-card">
+                <div class="tabs" role="tablist">
+                    <button type="button" class="tab" role="tab" id="tab-0" aria-controls="panel-0">Psikologis</button>
+                    <button type="button" class="tab" role="tab" id="tab-1" aria-controls="panel-1">Fisiologis</button>
+                    <button type="button" class="tab" role="tab" id="tab-2" aria-controls="panel-2">Akademik</button>
+                    <button type="button" class="tab" role="tab" id="tab-3" aria-controls="panel-3">Lingkungan</button>
+                </div>
+
+                <!-- 1. Psikologis dan Emosional -->
+                <div class="tab-panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+                    <div class="grid">
+                        <label class="field"><span>Tingkat Kecemasan <i>0 - 21</i></span>
+                            <input type="number" name="anxiety_level" min="0" max="21" value="10" required></label>
+                        <label class="field"><span>Tingkat Percaya Diri <i>0 - 30</i></span>
+                            <input type="number" name="self_esteem" min="0" max="30" value="20" required></label>
+                        <label class="field"><span>Skor Depresi <i>0 - 27</i></span>
+                            <input type="number" name="depression" min="0" max="27" value="8" required></label>
+                        <label class="field"><span>Riwayat Gangguan Kesehatan Mental <i>pilih</i></span>
+                            <select name="mental_health_history">
+                                <option value="0">0 - Tidak Ada Riwayat</option>
+                                <option value="1">1 - Ada Riwayat</option>
+                            </select></label>
+                    </div>
+                </div>
+
+                <!-- 2. Fisiologis dan Pola Istirahat -->
+                <div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+                    <div class="grid">
+                        <label class="field"><span>Kualitas Tidur <i>0 buruk - 5 sangat baik</i></span>
+                            <input type="number" name="sleep_quality" min="0" max="5" value="3" required></label>
+                        <label class="field"><span>Frekuensi Sakit Kepala <i>0 jarang - 5 sangat sering</i></span>
+                            <input type="number" name="headache" min="0" max="5" value="2" required></label>
+                        <label class="field"><span>Kategori Tekanan Darah <i>pilih</i></span>
+                            <select name="blood_pressure">
+                                <option value="1">1 - Normal</option>
+                                <option value="2">2 - Rendah</option>
+                                <option value="3">3 - Tinggi</option>
+                            </select></label>
+                        <label class="field"><span>Gangguan Pernapasan <i>0 - 5</i></span>
+                            <input type="number" name="breathing_problem" min="0" max="5" value="1" required></label>
+                    </div>
+                </div>
+
+                <!-- 3. Aktivitas Akademik -->
+                <div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+                    <div class="grid">
+                        <label class="field"><span>Performa Akademik <i>0 - 5</i></span>
+                            <input type="number" name="academic_performance" min="0" max="5" value="3" required></label>
+                        <label class="field"><span>Beban Studi dan Tugas <i>0 - 5</i></span>
+                            <input type="number" name="study_load" min="0" max="5" value="3" required></label>
+                        <label class="field"><span>Hubungan Dosen dan Mahasiswa <i>0 - 5</i></span>
+                            <input type="number" name="teacher_student_relationship" min="0" max="5" value="3" required></label>
+                        <label class="field"><span>Kekhawatiran Karir Masa Depan <i>0 - 5</i></span>
+                            <input type="number" name="future_career_concerns" min="0" max="5" value="3" required></label>
+                        <label class="field wide"><span>Aktivitas Ekstrakurikuler / Organisasi <i>0 - 5</i></span>
+                            <input type="number" name="extracurricular_activities" min="0" max="5" value="2" required></label>
+                    </div>
+                </div>
+
+                <!-- 4. Lingkungan Tempat Tinggal dan Sosial -->
+                <div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+                    <div class="grid">
+                        <label class="field"><span>Kondisi Tempat Tinggal <i>0 - 5</i></span>
+                            <input type="number" name="living_conditions" min="0" max="5" value="3" required></label>
+                        <label class="field"><span>Faktor Keamanan Lingkungan <i>0 - 5</i></span>
+                            <input type="number" name="safety" min="0" max="5" value="4" required></label>
+                        <label class="field"><span>Pemenuhan Kebutuhan Pokok <i>0 - 5</i></span>
+                            <input type="number" name="basic_needs" min="0" max="5" value="4" required></label>
+                        <label class="field"><span>Tingkat Kebisingan <i>0 - 5</i></span>
+                            <input type="number" name="noise_level" min="0" max="5" value="2" required></label>
+                        <label class="field"><span>Dukungan Sosial Keluarga/Teman <i>0 - 3</i></span>
+                            <input type="number" name="social_support" min="0" max="3" value="2" required></label>
+                        <label class="field"><span>Tekanan Teman Sebaya <i>0 - 5</i></span>
+                            <input type="number" name="peer_pressure" min="0" max="5" value="2" required></label>
+                        <label class="field wide"><span>Pengalaman Intimidasi / Bullying <i>0 - 5</i></span>
+                            <input type="number" name="bullying" min="0" max="5" value="1" required></label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Proses Analisis dan Prediksi</button>
+        </form>
+
+    </div>
+
+    <script>
+        (function () {
+            var form = document.getElementById('form-stres');
+            var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+            var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+
+            function show(index, focus) {
+                tabs.forEach(function (tab, i) {
+                    var on = i === index;
+                    tab.classList.toggle('active', on);
+                    tab.setAttribute('aria-selected', on);
+                    tab.tabIndex = on ? 0 : -1;
+                });
+                panels.forEach(function (panel, i) { panel.hidden = i !== index; });
+                if (focus) tabs[index].focus();
+            }
+
+            tabs.forEach(function (tab, i) {
+                tab.addEventListener('click', function () { show(i); });
+                tab.addEventListener('keydown', function (e) {
+                    if (e.key === 'ArrowRight') show((i + 1) % tabs.length, true);
+                    if (e.key === 'ArrowLeft') show((i - 1 + tabs.length) % tabs.length, true);
+                });
+            });
+
+            // novalidate + cek manual agar isian tidak valid di tab tersembunyi tetap terdeteksi
+            form.addEventListener('submit', function (e) {
+                var bad = Array.prototype.slice.call(form.elements).find(function (el) {
+                    return el.willValidate && !el.checkValidity();
+                });
+                if (bad) {
+                    e.preventDefault();
+                    show(panels.findIndex(function (p) { return p.contains(bad); }));
+                    bad.reportValidity();
+                }
+            });
+
+            show(0);
+        })();
+    </script>
+
+</body>
